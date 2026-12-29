@@ -1,0 +1,51 @@
+# Weighted Erdős–Ko–Rado properties for faces of 3-polytopes
+
+Code and formal proofs for the paper.
+
+## code/ (Python)
+Needs `pip install numpy scipy networkx mpmath`.
+
+- `switch_check.py`: interval-arithmetic proof of the single switch on P(3,t,t)
+- `uniform_check.py`: lists the intersecting families of the 18 Platonic and Archimedean solids
+- `examples_check.py`: recomputes the numerical examples
+
+## lean/ (Lean 4)
+A Lake project for Lean 4.34.0 and Mathlib v4.34.0. With Lean installed through elan:
+
+    cd lean
+    lake exe cache get
+    lake build EKR.Main
+
+The snub dodecahedron and the truncated icosidodecahedron need several minutes and up to 8 GB of
+memory. `Main.lean` ends with `#print axioms` for each result; the output should list only
+`propext`, `Classical.choice` and `Quot.sound`.
+
+Where to find each result, in `lean/EKR/`:
+
+| Paper | File |
+|---|---|
+| Definition of realizations, centroid and weights | `Polytope` |
+| Formula (1), the weights sum to 1 | `SolidAngle`, using `Girard` |
+| Lemma 3.2, Propositions 3.3, 3.5, 3.7, 3.9 | `Solids`, `FrameWeights` |
+| Proposition 4.1, counts in Example 3.12 | `General` |
+| Proposition 4.2 | `SimplePolytopes` |
+| Proposition 4.3 | `General`, `Solids`, `FrameWeights`, `PrismExtra` |
+| Proposition 4.4 | `Prism`, `PrismWeights` |
+| Lemmas 5.1, 5.2, Proposition 5.3, Theorem 5.4, Proposition 5.6 | `AntiprismFamilies` |
+| Corollary 5.5, Appendix A | `Antiprism` |
+| Example 5.7, with its decimals | `Frustum` |
+| Lemma 6.1 | `Heavier`, `RegularFace` |
+| Table 1 | `UniformTable` |
+| Theorem 6.2, the 18 solids, with S and M | `Checker`, `UniformData`, `UniformSmall`, `TruncatedIcosidodecahedron`, `SnubDodecahedron`, `Main` |
+| Lemmas 7.1, 7.2, Theorem 7.3 | `Octahedron`, `OctahedronWeights` |
+| Proposition 7.4 | `Switch` |
+| Decimals in Example 3.6 and after Proposition 7.4 | `Decimals`, using `Trig` |
+| Theorem 8.1 | `ProjectiveMap`, `Stretch`, `Vertices`, `Realizations` |
+| Lemmas 8.2 and 8.5 | `Centring` |
+| Corollary 8.7 | `FrameWeights` |
+
+Not formalized: the classification of the uniform convex polyhedra, and the shapes of the regions in
+Figure 6, which are numerical. The proof of Theorem 8.1 in `Realizations` takes a different route from
+the paper and does not use Lemmas 8.2 and 8.5, which are proved separately in `Centring`.
+What it needs of Lemmas 8.3 and 8.4 is proved inside `Stretch` and `Realizations`, not as separate
+statements.
