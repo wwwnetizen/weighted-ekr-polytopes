@@ -1,6 +1,7 @@
 # Weighted Erdős–Ko–Rado properties for faces of 3-polytopes
 
-Code and formal proofs for the paper.
+Code and formal proofs for the paper *Weighted Erdős–Ko–Rado properties for faces of 3-polytopes*
+by Narmandakh Garam and Bolortsetseg Tserendorj.
 
 ## code/ (Python)
 Needs `pip install numpy scipy networkx mpmath`.
@@ -44,7 +45,9 @@ Where to find each result, in `lean/EKR/`:
 | Lemmas 8.2 and 8.5 | `Centring` |
 | Corollary 8.7 | `FrameWeights` |
 
-Not formalized: the classification of the uniform convex polyhedra, and the shapes of the regions in
+Not formalized: the classification of the uniform convex polyhedra, which the paper cites
+([Coxeter, Longuet-Higgins and Miller 1954](https://doi.org/10.1098/rsta.1954.0003),
+[Skilling 1975](https://doi.org/10.1098/rsta.1975.0022)), and the shapes of the regions in
 Figure 6, which are numerical. The proof of Theorem 8.1 in `Realizations` takes a different route from
 the paper and does not use Lemmas 8.2 and 8.5, which are proved separately in `Centring`.
 What it needs of Lemmas 8.3 and 8.4 is proved inside `Stretch` and `Realizations`, not as separate
