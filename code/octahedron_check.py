@@ -6,8 +6,8 @@ Then, for opposite faces F, F' write the solid angles seen from 0 as 2*atan2(N,D
 2*atan2(N',D').  Both half-angles lie in (0,pi), so the sign of h = N*D' - N'*D is the
 sign of the difference of the two solid angles."""
 from itertools import product
-from mpmath import iv
-iv.dps = 30
+from mpmath import iv, mp
+iv.dps = 30; mp.dps = 30
 
 V = {(0, 1): (3, 0, -3), (1, 1): (1, 3, -3), (2, 1): (-2, -2, 3),
      (0, -1): (-2, 3, 1), (1, -1): (1, -3, 2), (2, -1): (3, 2, -1)}
@@ -37,4 +37,8 @@ for s in ((1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1)):
     t = tuple(-k for k in s)
     (N, D), (N1, D1) = ND(s), ND(t)
     assert (N*D1 - N1*D).a > 0
-    print(f"({name(s)}) is larger than ({name(t)}): proved")
+    # D is an interval and atan2(N,D) decreases in D, so its two ends bound the weight.
+    w = [[mp.atan2(n, mp.mpf(e))/(2*mp.pi) for e in (d.b, d.a)] for n, d in ((N, D), (N1, D1))]
+    r = [{mp.nstr(mp.floor(x*10**4 + 0.5)/10**4, 4) for x in y} for y in w]
+    assert all(len(x) == 1 for x in r)                            # the rounding is certain
+    print(f"({name(s)}) is larger than ({name(t)}): proved, weights", *(x.pop() for x in r))
