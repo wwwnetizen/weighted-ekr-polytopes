@@ -34,6 +34,8 @@ import EKR.PrismExtra
 import EKR.Centring
 import EKR.Trig
 import EKR.Decimals
+import EKR.OctahedronFamilies
+import EKR.AnyDimension
 
 namespace Realize.Check
 
@@ -107,3 +109,9 @@ end Realize.Check
 #print axioms Realize.Trig.at_b52
 #print axioms Realize.Realization.centre_section
 #print axioms Realize.centroid_bound
+#print axioms Realize.OctaFamilies.every_maximal_family
+#print axioms Realize.OctaFamilies.sixteen
+#print axioms Realize.OctaFamilies.decimals
+#print axioms Realize.AnyDim.Realization.recentre
+#print axioms Realize.AnyDim.every_dimension
+#print axioms Realize.AnyDim.ofSolid_weight

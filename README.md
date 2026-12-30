@@ -45,9 +45,10 @@ Where to find each result, in `lean/EKR/`:
 | Theorem 8.1 | `ProjectiveMap`, `Stretch`, `Vertices`, `Realizations` |
 | Lemmas 8.2 and 8.5 | `Centring` |
 | Corollary 8.7 | `FrameWeights` |
+| Proposition 8.8, with its decimals | `OctahedronFamilies` |
+| Remark 8.9 (every dimension) | `AnyDimension` |
 
-Not formalized: Proposition 8.8, whose octahedron is checked by `octahedron_check.py`; Remark 8.9
-(higher dimensions); that the third
+Not formalized: that the third
 column of Table 1 contains the types of all maximal families (`UniformTable` proves an entrywise bound,
 which is enough for Theorem 6.2); the classification of the uniform convex polyhedra, which the paper cites
 ([Coxeter, Longuet-Higgins and Miller 1954](https://doi.org/10.1098/rsta.1954.0003),
