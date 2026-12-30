@@ -8,6 +8,7 @@ Needs `pip install numpy scipy networkx mpmath`.
 
 - `switch_check.py`: interval-arithmetic proof of the single switch on P(3,t,t)
 - `uniform_check.py`: lists the intersecting families of the 18 Platonic and Archimedean solids
+- `octahedron_check.py`: exact and interval-arithmetic check of the octahedron in Proposition 8.8
 - `examples_check.py`: recomputes the numerical examples
 
 ## lean/ (Lean 4)
@@ -45,7 +46,9 @@ Where to find each result, in `lean/EKR/`:
 | Lemmas 8.2 and 8.5 | `Centring` |
 | Corollary 8.7 | `FrameWeights` |
 
-Not formalized: the classification of the uniform convex polyhedra, which the paper cites
+Not formalized: Proposition 8.8, whose octahedron is checked by `octahedron_check.py`; that the third
+column of Table 1 contains the types of all maximal families (`UniformTable` proves an entrywise bound,
+which is enough for Theorem 6.2); the classification of the uniform convex polyhedra, which the paper cites
 ([Coxeter, Longuet-Higgins and Miller 1954](https://doi.org/10.1098/rsta.1954.0003),
 [Skilling 1975](https://doi.org/10.1098/rsta.1975.0022)), and the shapes of the regions in
 Figure 6, which are numerical. The proof of Theorem 8.1 in `Realizations` takes a different route from
