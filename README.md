@@ -10,6 +10,7 @@ Needs `pip install numpy scipy networkx mpmath`.
 - `uniform_check.py`: lists the intersecting families of the 18 Platonic and Archimedean solids
 - `octahedron_check.py`: exact and interval-arithmetic check of the octahedron in Proposition 8.8
 - `examples_check.py`: recomputes the numerical examples
+- `scan_check.py`: floating-point counts for the rhombicuboctahedron and Remark 7.5, and the scan in Question 10.1
 
 ## lean/ (Lean 4)
 A Lake project for Lean 4.34.0 and Mathlib v4.34.0. With Lean installed through elan:
@@ -47,8 +48,9 @@ Where to find each result, in `lean/EKR/`:
 | Corollary 8.7 | `FrameWeights` |
 | Proposition 8.8, with its decimals | `OctahedronFamilies` |
 | Remark 8.9 (every dimension) | `AnyDimension` |
+| Corollary 8.10 | `Triangular` |
 
-Not formalized: that the third
+Not formalized: the comparison of weights in Remark 7.5 and the count 32 for the rhombicuboctahedron; that the third
 column of Table 1 contains the types of all maximal families (`UniformTable` proves an entrywise bound,
 which is enough for Theorem 6.2); the classification of the uniform convex polyhedra, which the paper cites
 ([Coxeter, Longuet-Higgins and Miller 1954](https://doi.org/10.1098/rsta.1954.0003),
