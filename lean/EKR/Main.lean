@@ -36,6 +36,7 @@ import EKR.Trig
 import EKR.Decimals
 import EKR.OctahedronFamilies
 import EKR.AnyDimension
+import EKR.HigherPartTwo
 import EKR.Triangular
 
 namespace Realize.Check
@@ -118,3 +119,4 @@ end Realize.Check
 #print axioms Realize.AnyDim.ofSolid_weight
 #print axioms Realize.Realization.triangle_nonconformal
 #print axioms Realize.Realization.triangle_no_star
+#print axioms Realize.AnyDim.every_dimension_two

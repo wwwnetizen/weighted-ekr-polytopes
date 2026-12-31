@@ -50,8 +50,9 @@ Where to find each result, in `lean/EKR/`:
 | Proposition 8.8, with its decimals | `OctahedronFamilies` |
 | Remark 8.9 (every dimension) | `AnyDimension` |
 | Corollary 8.10 | `Triangular` |
+| Theorem 8.11 | `HigherPartTwo` |
 
-Not formalized: Theorem 8.11; the comparison of weights in Remark 7.5 and the count 32 for the rhombicuboctahedron; that the third
+Not formalized: the comparison of weights in Remark 7.5 and the count 32 for the rhombicuboctahedron; that the third
 column of Table 1 contains the types of all maximal families (`UniformTable` proves an entrywise bound,
 which is enough for Theorem 6.2); that the symmetry groups of the
 18 solids act transitively on the vertices; the classification of the uniform convex polyhedra, which the paper cites
